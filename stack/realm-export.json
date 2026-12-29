@@ -2228,7 +2228,7 @@
       "providerId" : "declarative-user-profile",
       "subComponents" : { },
       "config" : {
-        "kc.user.profile.config" : [ "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}" ]
+        "kc.user.profile.config" : [ "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}],\"unmanagedAttributePolicy\":\"ENABLED\"}" ]
       }
     } ],
     "org.keycloak.keys.KeyProvider" : [ {
@@ -3458,6 +3458,53 @@
     } ],
     "defaultClientScopes" : [ "web-origins", "acr", "profile", "roles", "basic", "email" ],
     "optionalClientScopes" : [ "address", "phone", "organization", "offline_access", "microprofile-jwt" ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001001",
+    "clientId" : "http://localhost:8080/auth/realms/public",
+    "name" : "public",
+    "description" : "BundID Mock-IdP SAML Service Provider (public realm)",
+    "surrogateAuthRequired" : false,
+    "enabled" : true,
+    "alwaysDisplayInConsole" : false,
+    "clientAuthenticatorType" : "client-secret",
+    "secret" : "BundIDLocalMockSecret2026",
+    "redirectUris" : [ "http://localhost:8080/auth/realms/public/broker/bundid/endpoint" ],
+    "webOrigins" : [ "http://localhost:8080" ],
+    "notBefore" : 0,
+    "bearerOnly" : false,
+    "consentRequired" : false,
+    "standardFlowEnabled" : true,
+    "implicitFlowEnabled" : false,
+    "directAccessGrantsEnabled" : false,
+    "serviceAccountsEnabled" : false,
+    "publicClient" : false,
+    "frontchannelLogout" : true,
+    "protocol" : "saml",
+    "attributes" : {
+      "saml_assertion_consumer_url_post" : "http://localhost:8080/auth/realms/public/broker/bundid/endpoint",
+      "saml_assertion_consumer_url_redirect" : "http://localhost:8080/auth/realms/public/broker/bundid/endpoint",
+      "saml_single_logout_service_url_post" : "http://localhost:8080/auth/realms/public/broker/bundid/endpoint",
+      "saml_single_logout_service_url_redirect" : "http://localhost:8080/auth/realms/public/broker/bundid/endpoint",
+      "saml.force.post.binding" : "true",
+      "saml.client.signature" : "true",
+      "saml.signing.certificate" : "MIICmzCCAYMCBgGcDbvz6TANBgkqhkiG9w0BAQsFADARMQ8wDQYDVQQDDAZwdWJsaWMwHhcNMjYwMTMwMDcwNzI3WhcNMzYwMTMwMDcwOTA3WjARMQ8wDQYDVQQDDAZwdWJsaWMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC/u2Ev1ppAVCWsmgpotRLtWJYUeMQ6I6nwHPBy6ETBRPNhrP7daMLiDMWE7+sjtnYFLVdzBCuPEe+GdelmtB1eQOIrS1YAnH64S8u5eAC58cqi6mMoay6DF3hRi39PKaDOeOdu/DsUo5ok/e0kShUK//VVSo3zH90Ne7XwhYuRQf1JieUazGJMUIVmt1CYFbMZKIGQz3anGnBeDrL7bnp/szZUzatV05ObszREGPwImg6BoEoLx9mkmMKE+UGLM2gLRgMoLc669aqCMmWQ5w4BMzaXBzLzQUfNId54xOWbglFYTC5oPp6v0SUxTqvri10XL0USBfA1TguZDrTDFEBvAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAJ1G3MtJneW0FMBR3pHQjWDnz3kRwKiKTAMLSsXwpL+twbvEAwSZ0oWwJOaetvkGmPRrWexzAnffW7ZBaRUViEBP1Tct46ZxmbZ8D3R5f5k1KujhwCJia4nAJmowzGheBI6J7h/W6gJE9y1mErryurcPw11br+RbkpJ9byF8MPWLZ9K+rGFJFg/oUGmtyhXeAeuXCwz57KT/D9zjuvzZv5N2z61IymE09mD1/RULqqrPGCY4+0rQ0koqI9IV5plaeut+j58qW4TeLszNaHHtOTDbSUnkSxwv8iOUmNWJ8x3u8l2l9Y9yS8d1/gjXP3hxHuZETZ0GFg2V4ZvTQdbQGX8=",
+      "saml.server.signature" : "true",
+      "saml.server.signature.keyinfo.ext" : "false",
+      "saml.signature.algorithm" : "RSA_SHA256",
+      "saml_signature_canonicalization_method" : "http://www.w3.org/2001/10/xml-exc-c14n#",
+      "saml.authnstatement" : "true",
+      "saml.encrypt" : "false",
+      "saml_name_id_format" : "persistent",
+      "saml_force_name_id_format" : "false",
+      "saml.allow.ecp.flow" : "false",
+      "post.logout.redirect.uris" : "+",
+      "realm_client" : "false"
+    },
+    "authenticationFlowBindingOverrides" : { },
+    "fullScopeAllowed" : true,
+    "nodeReRegistrationTimeout" : -1,
+    "defaultClientScopes" : [ "saml_organization", "role_list", "bundid_stammdaten_saml", "bundid_anschrift_saml", "bundid_technisch_saml" ],
+    "optionalClientScopes" : [ ]
   } ],
   "clientScopes" : [ {
     "id" : "888c1a03-bea7-4360-8d8a-f2c367764de8",
@@ -4083,6 +4130,381 @@
         "multivalued" : "true"
       }
     } ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001014",
+    "name" : "bundid_stammdaten_saml",
+    "description" : "BundID SAML2 Stammdaten (Schnittstellenbeschreibung Kapitel 6.1)",
+    "protocol" : "saml",
+    "attributes" : {
+      "include.in.token.scope" : "false",
+      "display.on.consent.screen" : "false",
+      "gui.order" : "",
+      "consent.screen.text" : "",
+      "include.in.openid.provider.metadata" : "true"
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001002",
+      "name" : "givenName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "firstName",
+        "friendly.name" : "givenName",
+        "attribute.name" : "urn:oid:2.5.4.42"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001003",
+      "name" : "surname",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "lastName",
+        "friendly.name" : "surname",
+        "attribute.name" : "urn:oid:2.5.4.4"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001004",
+      "name" : "mail",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "email",
+        "friendly.name" : "mail",
+        "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.3"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001005",
+      "name" : "birthdate",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "birthdate",
+        "friendly.name" : "birthdate",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.55"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001006",
+      "name" : "personalTitle",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "personalTitle",
+        "friendly.name" : "personalTitle",
+        "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.40"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001007",
+      "name" : "gender",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "gender",
+        "friendly.name" : "gender",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.33592.1.3.5"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001008",
+      "name" : "placeOfBirth",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "placeOfBirth",
+        "friendly.name" : "placeOfBirth",
+        "attribute.name" : "urn:oid:1.3.6.1.5.5.7.9.2"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001009",
+      "name" : "birthName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "birthName",
+        "friendly.name" : "birthName",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225566"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001010",
+      "name" : "nationality",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "nationality",
+        "friendly.name" : "nationality",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225577"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001011",
+      "name" : "documentType",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "documentType",
+        "friendly.name" : "documentType",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.552255"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001012",
+      "name" : "DeMail",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "DeMail",
+        "friendly.name" : "DeMail",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.55605.70737875.1.1.1.7.1"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001013",
+      "name" : "telephoneNumber",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "telephoneNumber",
+        "friendly.name" : "telephoneNumber",
+        "attribute.name" : "urn:oid:2.5.4.20"
+      }
+    } ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001022",
+    "name" : "bundid_anschrift_saml",
+    "description" : "BundID SAML2 Anschrift und lÃ¤nderspezifische Attribute (Kapitel 6.1)",
+    "protocol" : "saml",
+    "attributes" : {
+      "include.in.token.scope" : "false",
+      "display.on.consent.screen" : "false",
+      "gui.order" : "",
+      "consent.screen.text" : "",
+      "include.in.openid.provider.metadata" : "true"
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001015",
+      "name" : "postalAddress",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "postalAddress",
+        "friendly.name" : "postalAddress",
+        "attribute.name" : "urn:oid:2.5.4.16"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001016",
+      "name" : "postalCode",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "postalCode",
+        "friendly.name" : "postalCode",
+        "attribute.name" : "urn:oid:2.5.4.17"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001017",
+      "name" : "localityName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "localityName",
+        "friendly.name" : "localityName",
+        "attribute.name" : "urn:oid:2.5.4.7"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001018",
+      "name" : "country",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "country",
+        "friendly.name" : "country",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225599"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001019",
+      "name" : "communityId",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "communityId",
+        "friendly.name" : "communityId",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.5"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001020",
+      "name" : "freeTextAddress",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "freeTextAddress",
+        "friendly.name" : "freeTextAddress",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.6"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001021",
+      "name" : "eIDAS-Issuing-Country",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "eIDAS-Issuing-Country",
+        "friendly.name" : "eIDAS-Issuing-Country",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.10.1"
+      }
+    } ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001032",
+    "name" : "bundid_technisch_saml",
+    "description" : "BundID SAML2 technische Nutzdaten (Kapitel 6.2)",
+    "protocol" : "saml",
+    "attributes" : {
+      "include.in.token.scope" : "false",
+      "display.on.consent.screen" : "false",
+      "gui.order" : "",
+      "consent.screen.text" : "",
+      "include.in.openid.provider.metadata" : "true"
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001023",
+      "name" : "EID-CITIZEN-QAA-LEVEL",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "EID-CITIZEN-QAA-LEVEL",
+        "friendly.name" : "EID-CITIZEN-QAA-LEVEL",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.261.94"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001024",
+      "name" : "Version",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "Version",
+        "friendly.name" : "Version",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.1"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001025",
+      "name" : "AssertionProvedBy",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "AssertionProvedBy",
+        "friendly.name" : "AssertionProvedBy",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.2"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001026",
+      "name" : "bPK2",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "bPK2",
+        "friendly.name" : "bPK2",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.3"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001027",
+      "name" : "applicationId",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "applicationId",
+        "friendly.name" : "applicationId",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.4"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001028",
+      "name" : "legacyPostkorbHandle",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "legacyPostkorbHandle",
+        "friendly.name" : "legacyPostkorbHandle",
+        "attribute.name" : "urn:oid:2.5.4.18"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001029",
+      "name" : "pseudonym",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "pseudonym",
+        "friendly.name" : "pseudonym",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.226699"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001030",
+      "name" : "bPK",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "bPK",
+        "friendly.name" : "bPK",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.149"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001031",
+      "name" : "mfa",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "mfa",
+        "friendly.name" : "mfa",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.7"
+      }
+    } ]
   } ],
   "defaultDefaultClientScopes" : [ "role_list", "saml_organization", "profile", "email", "roles", "web-origins", "acr", "basic" ],
   "defaultOptionalClientScopes" : [ "offline_access", "address", "phone", "microprofile-jwt", "organization" ],
@@ -4101,9 +4523,325 @@
   "enabledEventTypes" : [ ],
   "adminEventsEnabled" : false,
   "adminEventsDetailsEnabled" : false,
+  "users" : [ {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001033",
+    "username" : "bundid_benutzername",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_benutzername@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-7c9e6679-7425-40de-944b-e07fc1f90ae7" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-1" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "Benutzername" ],
+      "mfa" : [ "false" ],
+      "pseudonym" : [ "BUNDID-BENUTZERNAME-0001" ],
+      "bPK2" : [ "YnVuZGlkLWJlbnV0emVybmFtZS0wMDAx" ],
+      "legacyPostkorbHandle" : [ "11111111-1111-4111-8111-111111111111" ],
+      "applicationId" : [ "aaaa1111-1111-4111-8111-111111111111" ],
+      "bPK" : [ "11111111-2222-4333-8444-555555555555" ],
+      "personalTitle" : [ "Dr." ],
+      "gender" : [ "2" ],
+      "placeOfBirth" : [ "KÖLN" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "documentType" : [ "ID" ],
+      "DeMail" : [ "erika.mustermann@DeMail.de" ],
+      "telephoneNumber" : [ "+49 221 123456" ],
+      "postalAddress" : [ "HEIDESTRAẞE 17" ],
+      "postalCode" : [ "51147" ],
+      "localityName" : [ "KÖLN" ],
+      "country" : [ "DE" ],
+      "communityId" : [ "11000000000000000000000000000000" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001034",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001035",
+    "username" : "bundid_elster",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_elster@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-9b2fa25d-1c6e-4a0b-8f28-0f5b7e3a4d11" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-3" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "ELSTER" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-ELSTER-0002" ],
+      "bPK2" : [ "YnVuZGlkLWVsc3Rlci0wMDAy" ],
+      "legacyPostkorbHandle" : [ "22222222-2222-4222-8222-222222222222" ],
+      "applicationId" : [ "aaaa2222-2222-4222-8222-222222222222" ],
+      "bPK" : [ "22222222-3333-4444-8555-666666666666" ],
+      "personalTitle" : [ "Dr." ],
+      "gender" : [ "2" ],
+      "placeOfBirth" : [ "KÖLN" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "documentType" : [ "ID" ],
+      "DeMail" : [ "erika.mustermann@DeMail.de" ],
+      "telephoneNumber" : [ "+49 221 123456" ],
+      "postalAddress" : [ "HEIDESTRAẞE 17" ],
+      "postalCode" : [ "51147" ],
+      "localityName" : [ "KÖLN" ],
+      "country" : [ "DE" ],
+      "communityId" : [ "11000000000000000000000000000000" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001036",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001037",
+    "username" : "bundid_eid",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_eid@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-3d4a1b7c-9e8f-4c21-a5d3-6b7c8d9e0f12" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-4" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "eID" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-EID-0003" ],
+      "bPK2" : [ "YnVuZGlkLWVpZC0wMDAz" ],
+      "legacyPostkorbHandle" : [ "33333333-3333-4333-8333-333333333333" ],
+      "applicationId" : [ "aaaa3333-3333-4333-8333-333333333333" ],
+      "bPK" : [ "33333333-4444-4555-8666-777777777777" ],
+      "personalTitle" : [ "Dr." ],
+      "gender" : [ "2" ],
+      "placeOfBirth" : [ "KÖLN" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "documentType" : [ "ID" ],
+      "DeMail" : [ "erika.mustermann@DeMail.de" ],
+      "telephoneNumber" : [ "+49 221 123456" ],
+      "postalAddress" : [ "HEIDESTRAẞE 17" ],
+      "postalCode" : [ "51147" ],
+      "localityName" : [ "KÖLN" ],
+      "country" : [ "DE" ],
+      "communityId" : [ "11000000000000000000000000000000" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001038",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001039",
+    "username" : "bundid_eidas",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_eidas@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-5e6b2c8d-0f1a-4d32-b6e4-7c8d9e0f1a23" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-4" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "eIDAS" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-EIDAS-0004" ],
+      "bPK2" : [ "YnVuZGlkLWVpZGFzLTAwMDQ=" ],
+      "legacyPostkorbHandle" : [ "44444444-4444-4444-8444-444444444444" ],
+      "applicationId" : [ "aaaa4444-4444-4444-8444-444444444444" ],
+      "bPK" : [ "44444444-5555-4666-8777-888888888888" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "eIDAS-Issuing-Country" : [ "FR" ],
+      "freeTextAddress" : [ "12 Rue de la Paix, 75002 Paris" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001040",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001041",
+    "username" : "bundid_eudiwallet",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_eudiwallet@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-7f8c3d9e-1a2b-4e43-c7f5-8d9e0f1a2b34" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-3" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "eIDAS" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-EUDIWALLET-0005" ],
+      "bPK2" : [ "YnVuZGlkLWV1ZGl3YWxsZXQtMDAwNQ==" ],
+      "legacyPostkorbHandle" : [ "55555555-5555-4555-8555-555555555555" ],
+      "applicationId" : [ "aaaa5555-5555-4555-8555-555555555555" ],
+      "bPK" : [ "55555555-6666-4777-8888-999999999999" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001042",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001043",
+    "username" : "bundid_fink",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_fink@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-9a0d4e1f-2b3c-4f54-d8a6-9e0f1a2b3c45" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-4" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "FINK" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-FINK-0006" ],
+      "bPK2" : [ "RklOSzpidW5kaWQtZmluay0wMDA2" ],
+      "applicationId" : [ "aaaa6666-6666-4666-8666-666666666666" ],
+      "bPK" : [ "66666666-7777-4888-8999-aaaaaaaaaaaa" ],
+      "personalTitle" : [ "Dr." ],
+      "gender" : [ "2" ],
+      "placeOfBirth" : [ "KÖLN" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "documentType" : [ "ID" ],
+      "DeMail" : [ "erika.mustermann@DeMail.de" ],
+      "telephoneNumber" : [ "+49 221 123456" ],
+      "postalAddress" : [ "HEIDESTRAẞE 17" ],
+      "postalCode" : [ "51147" ],
+      "localityName" : [ "KÖLN" ],
+      "country" : [ "DE" ],
+      "communityId" : [ "11000000000000000000000000000000" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001044",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001045",
+    "username" : "bundid_temporaer",
+    "firstName" : "ERIKA",
+    "lastName" : "MUSTERMANN",
+    "email" : "bundid_temporaer@bundid.de",
+    "emailVerified" : true,
+    "attributes" : {
+      "saml.persistent.name.id.for.http://localhost:8080/auth/realms/public" : [ "G-0b1e5f2a-3c4d-4065-e9b7-0f1a2b3c4d56" ],
+      "EID-CITIZEN-QAA-LEVEL" : [ "STORK-QAA-Level-4" ],
+      "Version" : [ "2020.2.1" ],
+      "AssertionProvedBy" : [ "eID" ],
+      "mfa" : [ "true" ],
+      "pseudonym" : [ "BUNDID-TEMPORAR-0007" ],
+      "applicationId" : [ "aaaa7777-7777-4777-8777-777777777777" ],
+      "birthName" : [ "MUSTERMANN" ],
+      "nationality" : [ "D" ],
+      "eIDAS-Issuing-Country" : [ "DE" ],
+      "birthdate" : [ "1964-08-12" ]
+    },
+    "enabled" : true,
+    "createdTimestamp" : 1769756916147,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001046",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1769758225012,
+      "secretData" : "{\"value\":\"Mn6KT94pNyTY1aajaIU94xOC+iYiAl5+WgNMzitEFvM=\",\"salt\":\"72LlZqFj4n4emoKzRUD0TA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "default-roles-bundid" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  } ],
   "identityProviders" : [ ],
   "identityProviderMappers" : [ ],
   "components" : {
+    "org.keycloak.userprofile.UserProfileProvider" : [ {"id":"b1d2e3f4-5a6b-4c7d-8e9f-000000001137","providerId":"declarative-user-profile","subComponents":{},"config":{"kc.user.profile.config":["{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}],\"unmanagedAttributePolicy\":\"ENABLED\"}"]}} ],
     "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy" : [ {
       "id" : "e3944d32-ef8a-4589-9a6e-d49762e4ea86",
       "name" : "Consent Required",
@@ -9982,7 +10720,7 @@
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
     "defaultClientScopes" : [ "companyaddress", "person", "profile", "organization", "basic", "email", "legalEntity" ],
-    "optionalClientScopes" : [ "web-origins", "level4", "debug", "roles", "ELSTER_NEZO", "BayernID", "level1", "level3", "level2" ]
+    "optionalClientScopes" : [ "web-origins", "level4", "debug", "roles", "ELSTER_NEZO", "BayernID", "BundID", "level1", "level3", "level2" ]
   }, {
     "id" : "031e7b89-c40c-4307-9d58-10cad645b74f",
     "clientId" : "clientb",
@@ -10021,7 +10759,7 @@
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
     "defaultClientScopes" : [ "web-origins", "person", "profile", "roles", "basic", "email" ],
-    "optionalClientScopes" : [ "level4", "debug", "phone", "offline_access", "BayernID", "level1", "level3", "level2" ]
+    "optionalClientScopes" : [ "level4", "debug", "phone", "offline_access", "BayernID", "BundID", "level1", "level3", "level2" ]
   }, {
     "id" : "0ea00675-fdd6-4ef0-a0c2-b4b0b3489d7f",
     "clientId" : "clientc",
@@ -10192,7 +10930,7 @@
     },
     "fullScopeAllowed" : true,
     "nodeReRegistrationTimeout" : -1,
-    "defaultClientScopes" : [ "profile_saml", "level3_saml", "companyaddress_saml", "level2_saml", "person_saml", "level4_saml", "level1_saml", "legalEntity_saml", "BayernID_saml", "ELSTER_NEZO_saml" ],
+    "defaultClientScopes" : [ "profile_saml", "email_saml", "birthdate_saml", "level3_saml", "companyaddress_saml", "level2_saml", "person_saml", "level4_saml", "level1_saml", "legalEntity_saml", "BayernID_saml", "BundID_saml", "ELSTER_NEZO_saml" ],
     "optionalClientScopes" : [ ]
   } ],
   "clientScopes" : [ {
@@ -10424,7 +11162,428 @@
       "gui.order" : "",
       "consent.screen.text" : "",
       "include.in.openid.provider.metadata" : "true"
-    }
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001078",
+      "name" : "givenName",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "firstName",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "givenName",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001079",
+      "name" : "surname",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "lastName",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "surname",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001080",
+      "name" : "mail",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "email",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "mail",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001081",
+      "name" : "birthdate",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "birthdate",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "birthdate",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001082",
+      "name" : "personalTitle",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "personalTitle",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "personalTitle",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001083",
+      "name" : "gender",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "gender",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "gender",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001084",
+      "name" : "placeOfBirth",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "placeOfBirth",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "placeOfBirth",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001085",
+      "name" : "birthName",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "birthName",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "birthName",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001086",
+      "name" : "nationality",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "nationality",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "nationality",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001087",
+      "name" : "documentType",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "documentType",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "documentType",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001088",
+      "name" : "DeMail",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "DeMail",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "DeMail",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001089",
+      "name" : "telephoneNumber",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "telephoneNumber",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "telephoneNumber",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001090",
+      "name" : "postalAddress",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "postalAddress",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "postalAddress",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001091",
+      "name" : "postalCode",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "postalCode",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "postalCode",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001092",
+      "name" : "localityName",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "localityName",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "localityName",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001093",
+      "name" : "country",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "country",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "country",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001094",
+      "name" : "communityId",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "communityId",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "communityId",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001095",
+      "name" : "freeTextAddress",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "freeTextAddress",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "freeTextAddress",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001096",
+      "name" : "eIDAS-Issuing-Country",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "eIDAS-Issuing-Country",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "eIDAS-Issuing-Country",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001097",
+      "name" : "EID-CITIZEN-QAA-LEVEL",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "EID-CITIZEN-QAA-LEVEL",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "EID-CITIZEN-QAA-LEVEL",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001098",
+      "name" : "Version",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "Version",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "Version",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001099",
+      "name" : "AssertionProvedBy",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "AssertionProvedBy",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "AssertionProvedBy",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001100",
+      "name" : "bPK2",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "bPK2",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "bPK2",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001101",
+      "name" : "applicationId",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "applicationId",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "applicationId",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001102",
+      "name" : "legacyPostkorbHandle",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "legacyPostkorbHandle",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "legacyPostkorbHandle",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001103",
+      "name" : "pseudonym",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "pseudonym",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "pseudonym",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001104",
+      "name" : "bPK",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "bPK",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "bPK",
+        "jsonType.label" : "String"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001105",
+      "name" : "mfa",
+      "protocol" : "openid-connect",
+      "protocolMapper" : "oidc-usermodel-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "introspection.token.claim" : "true",
+        "userinfo.token.claim" : "true",
+        "user.attribute" : "mfa",
+        "id.token.claim" : "true",
+        "access.token.claim" : "true",
+        "claim.name" : "mfa",
+        "jsonType.label" : "String"
+      }
+    } ]
   }, {
     "id" : "f7becb9e-9992-4674-a185-32e28d61f83b",
     "name" : "birthdate",
@@ -10712,6 +11871,31 @@
       "include.in.openid.provider.metadata" : "true"
     }
   }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001135",
+    "name" : "email_saml",
+    "description" : "",
+    "protocol" : "saml",
+    "attributes" : {
+      "include.in.token.scope" : "false",
+      "display.on.consent.screen" : "false",
+      "gui.order" : "",
+      "consent.screen.text" : "",
+      "include.in.openid.provider.metadata" : "true"
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001136",
+      "name" : "mail",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "email",
+        "friendly.name" : "mail",
+        "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.3"
+      }
+    } ]
+  }, {
     "id" : "685bd940-8e8a-43de-af67-b473c7bc8fb9",
     "name" : "BundID_saml",
     "description" : "",
@@ -10722,7 +11906,344 @@
       "gui.order" : "",
       "consent.screen.text" : "",
       "include.in.openid.provider.metadata" : "true"
-    }
+    },
+    "protocolMappers" : [ {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001106",
+      "name" : "givenName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "firstName",
+        "friendly.name" : "givenName",
+        "attribute.name" : "urn:oid:2.5.4.42"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001107",
+      "name" : "surname",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "lastName",
+        "friendly.name" : "surname",
+        "attribute.name" : "urn:oid:2.5.4.4"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001108",
+      "name" : "mail",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-property-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "email",
+        "friendly.name" : "mail",
+        "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.3"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001109",
+      "name" : "birthdate",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "birthdate",
+        "friendly.name" : "birthdate",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.55"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001110",
+      "name" : "personalTitle",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "personalTitle",
+        "friendly.name" : "personalTitle",
+        "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.40"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001111",
+      "name" : "gender",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "gender",
+        "friendly.name" : "gender",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.33592.1.3.5"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001112",
+      "name" : "placeOfBirth",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "placeOfBirth",
+        "friendly.name" : "placeOfBirth",
+        "attribute.name" : "urn:oid:1.3.6.1.5.5.7.9.2"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001113",
+      "name" : "birthName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "birthName",
+        "friendly.name" : "birthName",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225566"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001114",
+      "name" : "nationality",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "nationality",
+        "friendly.name" : "nationality",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225577"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001115",
+      "name" : "documentType",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "documentType",
+        "friendly.name" : "documentType",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.552255"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001116",
+      "name" : "DeMail",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "DeMail",
+        "friendly.name" : "DeMail",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.55605.70737875.1.1.1.7.1"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001117",
+      "name" : "telephoneNumber",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "telephoneNumber",
+        "friendly.name" : "telephoneNumber",
+        "attribute.name" : "urn:oid:2.5.4.20"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001118",
+      "name" : "postalAddress",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "postalAddress",
+        "friendly.name" : "postalAddress",
+        "attribute.name" : "urn:oid:2.5.4.16"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001119",
+      "name" : "postalCode",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "postalCode",
+        "friendly.name" : "postalCode",
+        "attribute.name" : "urn:oid:2.5.4.17"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001120",
+      "name" : "localityName",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "localityName",
+        "friendly.name" : "localityName",
+        "attribute.name" : "urn:oid:2.5.4.7"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001121",
+      "name" : "country",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "country",
+        "friendly.name" : "country",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225599"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001122",
+      "name" : "communityId",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "communityId",
+        "friendly.name" : "communityId",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.5"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001123",
+      "name" : "freeTextAddress",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "freeTextAddress",
+        "friendly.name" : "freeTextAddress",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.6"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001124",
+      "name" : "eIDAS-Issuing-Country",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "eIDAS-Issuing-Country",
+        "friendly.name" : "eIDAS-Issuing-Country",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.10.1"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001125",
+      "name" : "EID-CITIZEN-QAA-LEVEL",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "EID-CITIZEN-QAA-LEVEL",
+        "friendly.name" : "EID-CITIZEN-QAA-LEVEL",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.261.94"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001126",
+      "name" : "Version",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "Version",
+        "friendly.name" : "Version",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.1"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001127",
+      "name" : "AssertionProvedBy",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "AssertionProvedBy",
+        "friendly.name" : "AssertionProvedBy",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.2"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001128",
+      "name" : "bPK2",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "bPK2",
+        "friendly.name" : "bPK2",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.3"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001129",
+      "name" : "applicationId",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "applicationId",
+        "friendly.name" : "applicationId",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.4"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001130",
+      "name" : "legacyPostkorbHandle",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "legacyPostkorbHandle",
+        "friendly.name" : "legacyPostkorbHandle",
+        "attribute.name" : "urn:oid:2.5.4.18"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001131",
+      "name" : "pseudonym",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "pseudonym",
+        "friendly.name" : "pseudonym",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.226699"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001132",
+      "name" : "bPK",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "bPK",
+        "friendly.name" : "bPK",
+        "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.149"
+      }
+    }, {
+      "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001133",
+      "name" : "mfa",
+      "protocol" : "saml",
+      "protocolMapper" : "saml-user-attribute-mapper",
+      "consentRequired" : false,
+      "config" : {
+        "attribute.nameformat" : "URI Reference",
+        "user.attribute" : "mfa",
+        "friendly.name" : "mfa",
+        "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.7"
+      }
+    } ]
   }, {
     "id" : "4e0b7697-996f-4e96-a268-ae222121312e",
     "name" : "ELSTER_NEZO",
@@ -11347,18 +12868,22 @@
       "postBindingLogout" : "true",
       "singleLogoutServiceUrl" : "http://localhost:8080/auth/realms/BundID/protocol/saml",
       "postBindingResponse" : "true",
+      "showInAccountConsole" : "ALWAYS",
       "backchannelSupported" : "false",
+      "caseSensitiveOriginalUsername" : "false",
       "xmlSigKeyInfoKeyNameTransformer" : "KEY_ID",
       "idpEntityId" : "http://localhost:8080/auth/realms/BundID",
       "useMetadataDescriptorUrl" : "false",
       "loginHint" : "false",
       "allowCreate" : "true",
       "enabledFromMetadata" : "true",
-      "syncMode" : "LEGACY",
+      "syncMode" : "FORCE",
+      "authnContextComparisonType" : "minimum",
       "singleSignOnServiceUrl" : "http://localhost:8080/auth/realms/BundID/protocol/saml",
       "wantAuthnRequestsSigned" : "true",
       "artifactResolutionServiceUrl" : "http://localhost:8080/auth/realms/BundID/protocol/saml/resolve",
       "allowedClockSkew" : "0",
+      "guiOrder" : "2",
       "artifactBindingResponse" : "false",
       "validateSignature" : "true",
       "signingCertificate" : "MIICmzCCAYMCBgGgi7iwZTANBgkqhkiG9w0BAQsFADARMQ8wDQYDVQQDDAZCdW5kSUQwHhcNMjYwOTEwMTQyNzExWhcNMzYwOTEwMTQyODUxWjARMQ8wDQYDVQQDDAZCdW5kSUQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCwq7SLsgQJf/LJdgY/Sbi27pDwx4TuBLLINnRflqGVQaif8j6bXLYFWsvSeqZv1SSjHanta4bYfI5fAi7LbLbxHtjpCAJN4fMJaie3KGVaf4bwksliZ9EODgNx2lEJoKWK7Q0Qjjdu0mVhyRj4YFlggRsE7kJ3OmRPzaNWjhj+xWYmPmOh8olI1f58KCZ197wnLqtjvQwJ7WhSC4DXQob63a7RVCmFoIQOvMJV/bmWV9fegCvhU1jbIULnceLTLz1JJxELN/g8AJsrg0L2TaZ8WfyMgTK5n63drKOv4ANHXH9SLXFr/YdvmqDMRJ/bDlrO8QAFh4MQe03x6xCM2GmVAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAA27nGQOB67hzwyz2lqnZ9W76addlxKjF6efYcdhMcSrx80QCv2FLaSon0IHzp0N9UbHj/IfZaudEexUt9MlJ/aOm+5Xafj/fZkh48AelRkvIDW0Pbx/ssCMJs6S3TsRBwDR+bKTvRA/OWdXktyVfuNSgWHaSimB+RlCD/H/BPcBSHML8ZpKE4AS/kCskmu6G6Mzzc2m0QfwBNKMm0LC5rv7fCqzVvYf977ylMN8TCjcCeCu7US5rI6TVWJviksrYnK6Z4GW5xKKsdEjMkFytTOXCpgz3S/+GAEICiJjy/cT59nXiEb1gJwJo20JsKgoN+lglg2l8Fuxneka358V1Rg=",
@@ -11659,6 +13184,400 @@
       "attribute.value" : "level3",
       "attribute" : "authlevel"
     }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001047",
+    "name" : "givenName",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "firstName",
+      "attribute.friendly.name" : "givenName",
+      "attribute.scope" : "profile",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.42"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001048",
+    "name" : "surname",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "lastName",
+      "attribute.friendly.name" : "surname",
+      "attribute.scope" : "profile",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.4"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001049",
+    "name" : "mail",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "email",
+      "attribute.friendly.name" : "mail",
+      "attribute.scope" : "email",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.3"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001050",
+    "name" : "birthdate",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "birthdate",
+      "attribute.friendly.name" : "birthdate",
+      "attribute.scope" : "birthdate",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.55"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001051",
+    "name" : "personalTitle",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "personalTitle",
+      "attribute.friendly.name" : "personalTitle",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:0.9.2342.19200300.100.1.40"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001052",
+    "name" : "gender",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "gender",
+      "attribute.friendly.name" : "gender",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.33592.1.3.5"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001053",
+    "name" : "placeOfBirth",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "placeOfBirth",
+      "attribute.friendly.name" : "placeOfBirth",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.5.5.7.9.2"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001054",
+    "name" : "birthName",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "birthName",
+      "attribute.friendly.name" : "birthName",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225566"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001055",
+    "name" : "nationality",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "nationality",
+      "attribute.friendly.name" : "nationality",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225577"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001056",
+    "name" : "documentType",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "documentType",
+      "attribute.friendly.name" : "documentType",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.552255"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001057",
+    "name" : "DeMail",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "DeMail",
+      "attribute.friendly.name" : "DeMail",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.55605.70737875.1.1.1.7.1"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001058",
+    "name" : "telephoneNumber",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "telephoneNumber",
+      "attribute.friendly.name" : "telephoneNumber",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.20"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001059",
+    "name" : "postalAddress",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "postalAddress",
+      "attribute.friendly.name" : "postalAddress",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.16"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001060",
+    "name" : "postalCode",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "postalCode",
+      "attribute.friendly.name" : "postalCode",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.17"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001061",
+    "name" : "localityName",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "localityName",
+      "attribute.friendly.name" : "localityName",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.7"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001062",
+    "name" : "country",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "country",
+      "attribute.friendly.name" : "country",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.225599"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001063",
+    "name" : "communityId",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "communityId",
+      "attribute.friendly.name" : "communityId",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.5"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001064",
+    "name" : "freeTextAddress",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "freeTextAddress",
+      "attribute.friendly.name" : "freeTextAddress",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.6"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001065",
+    "name" : "eIDAS-Issuing-Country",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "eIDAS-Issuing-Country",
+      "attribute.friendly.name" : "eIDAS-Issuing-Country",
+      "attribute.scope" : "person",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.10.1"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001066",
+    "name" : "authlevel",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "custom-saml-user-attribute-idp-mapper",
+    "config" : {
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "syncMode" : "INHERIT",
+      "user.attribute" : "authlevel",
+      "Mapping" : "[{\"key\":\"STORK-QAA-Level-1\",\"value\":\"level1\"},{\"key\":\"STORK-QAA-Level-2\",\"value\":\"level2\"},{\"key\":\"STORK-QAA-Level-3\",\"value\":\"level3\"},{\"key\":\"STORK-QAA-Level-4\",\"value\":\"level4\"}]",
+      "attribute.friendly.name" : "EID-CITIZEN-QAA-LEVEL",
+      "attribute.scope" : "BundID",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.261.94"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001067",
+    "name" : "Version",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "Version",
+      "attribute.friendly.name" : "Version",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.1"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001068",
+    "name" : "AssertionProvedBy",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "AssertionProvedBy",
+      "attribute.friendly.name" : "AssertionProvedBy",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.2"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001069",
+    "name" : "bPK2",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "bPK2",
+      "attribute.friendly.name" : "bPK2",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.3"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001070",
+    "name" : "applicationId",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "applicationId",
+      "attribute.friendly.name" : "applicationId",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.4"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001071",
+    "name" : "legacyPostkorbHandle",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "legacyPostkorbHandle",
+      "attribute.friendly.name" : "legacyPostkorbHandle",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:2.5.4.18"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001072",
+    "name" : "pseudonym",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "pseudonym",
+      "attribute.friendly.name" : "pseudonym",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.226699"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001073",
+    "name" : "bPK",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "bPK",
+      "attribute.friendly.name" : "bPK",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.2.40.0.10.2.1.1.149"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001074",
+    "name" : "mfa",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-user-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "user.attribute" : "mfa",
+      "attribute.friendly.name" : "mfa",
+      "attribute.scope" : "BundID",
+      "attribute.name.format" : "ATTRIBUTE_FORMAT_URI",
+      "attribute.name" : "urn:oid:1.3.6.1.4.1.25484.494450.7"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001075",
+    "name" : "Username",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-username-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "template" : "${ATTRIBUTE.pseudonym}",
+      "target" : "LOCAL"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001076",
+    "name" : "accountSource",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "hardcoded-attribute-idp-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "attribute.value" : "BundID",
+      "attribute" : "accountSource"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001077",
+    "name" : "effectivescopes",
+    "identityProviderAlias" : "bundid",
+    "identityProviderMapper" : "saml-custom-effective-scopes-mapper",
+    "config" : {
+      "syncMode" : "INHERIT",
+      "Attribute" : "effectiveScopesAndAttributeScopes"
+    }
   } ],
   "components" : {
     "org.keycloak.services.clientregistration.policy.ClientRegistrationPolicy" : [ {
@@ -11928,6 +13847,14 @@
       "authenticatorFlow" : false,
       "requirement" : "REQUIRED",
       "priority" : 5,
+      "autheticatorFlow" : false,
+      "userSetupAllowed" : false
+    }, {
+      "authenticatorConfig" : "require-effectiveScopes-BundID",
+      "authenticator" : "require-effective-scopes",
+      "authenticatorFlow" : false,
+      "requirement" : "REQUIRED",
+      "priority" : 6,
       "autheticatorFlow" : false,
       "userSetupAllowed" : false
     } ]
@@ -12511,6 +14438,15 @@
       "customError" : "Nicht alle benötigten Attribute liegen vor für diesen Unternehmenskonto-Account.",
       "attribute" : "effectiveScopesAndAttributeScopes",
       "restrictedScopes" : "organization##companyaddress##legalEntity"
+    }
+  }, {
+    "id" : "b1d2e3f4-5a6b-4c7d-8e9f-000000001134",
+    "alias" : "require-effectiveScopes-BundID",
+    "config" : {
+      "accountSource" : "BundID",
+      "customError" : "Nicht alle benötigten Attribute liegen vor für diesen BundID-Account.",
+      "attribute" : "effectiveScopesAndAttributeScopes",
+      "restrictedScopes" : "profile##email##birthdate##person"
     }
   }, {
     "id" : "54de0385-4d66-4ce1-951f-a8b55a4d136d",
