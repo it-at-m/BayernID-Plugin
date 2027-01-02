@@ -38,6 +38,11 @@ Testuser:
 - Master: admin / admin
 - BayernID: roland_bayernid / Test1234
 - NEZO: ek-12345 / Test1234
+- BundID (all users use password `Test1234`): `bundid_benutzername` (Level 1, Benutzername), `bundid_elster` (Level 3, Elster), `bundid_eid` (Level 4, eID), `bundid_eidas` (Level 4, eIDAS, reduced eIDAS dataset), `bundid_eudiwallet` (Level 3, EUDI-Wallet), `bundid_fink` (Level 4, FINK), `bundid_temporaer` (Level 4, eID, temporary login without bPK2/legacyPostkorbHandle)
+
+Client scopes for BundID testing:
+- OIDC clients `clienta`/`clientb` now also offer `BundID` as optional scope; `clientc` already offered it.
+- SAML `testclient` now defaults to `BundID_saml` (plus `email_saml`/`birthdate_saml`) in addition to the existing scopes.
 
 URLs for Clients:
 - [Client A](http://localhost:8080/auth/realms/public/protocol/openid-connect/auth?client_id=clienta&redirect_uri=https%3A%2F%2Fwww.example.org&state=f30d2f0b-13dc-4b51-88e9-bedf7e82346e&response_mode=fragment&response_type=code&scope=openid+debug&nonce=8d300768-03d6-45c1-8cd4-a93ef20023eb&code_challenge=yYxqnM7BekUKndzMhknUJ8Ku8_KvF_eAhs1QCjeI0Sc&code_challenge_method=S256)
